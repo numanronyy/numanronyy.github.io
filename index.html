@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Numan Rony | CSE Engineer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#07111f;
+    color:#f5f7fb;
+    line-height:1.7;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(7,17,31,.78);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.nav-container{
+    max-width:1150px;
+    margin:auto;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-family:'Poppins',sans-serif;
+    font-size:23px;
+    font-weight:800;
+    color:white;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#b9c4d3;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:130px 25px 80px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#0ea5e9;
+    filter:blur(180px);
+    opacity:.13;
+    top:-150px;
+    left:-150px;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#8b5cf6;
+    filter:blur(180px);
+    opacity:.12;
+    bottom:-200px;
+    right:-100px;
+}
+
+.hero-container{
+    max-width:1100px;
+    width:100%;
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:60px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 15px;
+    border:1px solid rgba(56,189,248,.3);
+    background:rgba(56,189,248,.07);
+    border-radius:30px;
+    color:#7dd3fc;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-family:'Poppins',sans-serif;
+    font-size:clamp(45px,7vw,78px);
+    line-height:1.05;
+    letter-spacing:-3px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#38bdf8;
+}
+
+.hero h2{
+    font-size:22px;
+    color:#cbd5e1;
+    margin-bottom:20px;
+    font-weight:500;
+}
+
+.hero p{
+    max-width:650px;
+    color:#94a3b8;
+    font-size:17px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    margin-top:32px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    padding:13px 23px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:14px;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:#38bdf8;
+    color:#03111d;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(56,189,248,.25);
+}
+
+.btn-secondary{
+    border:1px solid #334155;
+    color:#e2e8f0;
+}
+
+.btn-secondary:hover{
+    border-color:#38bdf8;
+    color:#38bdf8;
+}
+
+/* ================= PROFILE CARD ================= */
+
+.profile-card{
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    box-shadow:0 30px 70px rgba(0,0,0,.25);
+}
+
+.profile-circle{
+    width:145px;
+    height:145px;
+    margin:0 auto 22px;
+    border-radius:50%;
+    overflow:hidden;
+    border:4px solid rgba(56,189,248,.5);
+    box-shadow:0 0 30px rgba(56,189,248,.2);
+}
+
+.profile-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.profile-card h3{
+    font-family:'Poppins',sans-serif;
+    font-size:22px;
+}
+
+.profile-card p{
+    color:#94a3b8;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.status{
+    margin-top:22px;
+    padding:10px;
+    border-radius:10px;
+    background:rgba(34,197,94,.08);
+    color:#86efac;
+    font-size:13px;
+}
+
+/* ================= GENERAL ================= */
+
+section{
+    padding:100px 25px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.section-label{
+    color:#38bdf8;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.section-title{
+    font-family:'Poppins',sans-serif;
+    font-size:38px;
+    margin-bottom:18px;
+}
+
+.section-description{
+    color:#94a3b8;
+    max-width:700px;
+    margin-bottom:50px;
+}
+
+/* ================= ABOUT ================= */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.about-box{
+    background:#0b1728;
+    border:1px solid #17263a;
+    padding:30px;
+    border-radius:18px;
+}
+
+.about-box p{
+    color:#a9b6c7;
+    margin-bottom:15px;
+}
+
+.highlight{
+    color:#38bdf8;
+    font-weight:700;
+}
+
+/* ================= JOURNEY ================= */
+
+.timeline{
+    position:relative;
+    max-width:850px;
+    margin:auto;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:15px;
+    top:0;
+    bottom:0;
+    width:2px;
+    background:#1e3a50;
+}
+
+.timeline-item{
+    position:relative;
+    padding-left:55px;
+    margin-bottom:45px;
+}
+
+.timeline-dot{
+    position:absolute;
+    left:8px;
+    top:5px;
+    width:16px;
+    height:16px;
+    background:#38bdf8;
+    border-radius:50%;
+    box-shadow:0 0 20px rgba(56,189,248,.5);
+}
+
+.timeline-year{
+    color:#38bdf8;
+    font-size:13px;
+    font-weight:800;
+}
+
+.timeline-item h3{
+    font-family:'Poppins',sans-serif;
+    font-size:21px;
+    margin:5px 0;
+}
+
+.timeline-item p{
+    color:#94a3b8;
+}
+
+/* ================= ROLES ================= */
+
+.roles{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.role-card{
+    padding:30px;
+    background:#0b1728;
+    border:1px solid #17263a;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.role-card:hover{
+    transform:translateY(-7px);
+    border-color:#38bdf8;
+}
+
+.role-icon{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.role-card h3{
+    font-family:'Poppins',sans-serif;
+    margin-bottom:8px;
+}
+
+.role-card p{
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* ================= SKILLS ================= */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skill{
+    padding:10px 16px;
+    border-radius:8px;
+    background:#0d1b2e;
+    border:1px solid #1d334b;
+    color:#cbd5e1;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ================= PROJECTS ================= */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+}
+
+.project{
+    background:#0b1728;
+    border:1px solid #17263a;
+    padding:28px;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.project:hover{
+    transform:translateY(-5px);
+    border-color:#38bdf8;
+}
+
+.project-tag{
+    color:#38bdf8;
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.project h3{
+    font-family:'Poppins',sans-serif;
+    margin:8px 0;
+}
+
+.project p{
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* ================= VISION ================= */
+
+.vision{
+    text-align:center;
+    padding:80px 30px;
+    border-radius:25px;
+    background:linear-gradient(
+        135deg,
+        rgba(14,165,233,.08),
+        rgba(139,92,246,.08)
+    );
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.vision h2{
+    font-family:'Poppins',sans-serif;
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.vision p{
+    max-width:750px;
+    margin:auto;
+    color:#aab6c6;
+    font-size:17px;
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    text-align:center;
+}
+
+.contact-links{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.contact-link{
+    text-decoration:none;
+    padding:12px 20px;
+    border:1px solid #263b53;
+    border-radius:9px;
+    color:#cbd5e1;
+    font-size:14px;
+    transition:.3s;
+}
+
+.contact-link:hover{
+    color:#38bdf8;
+    border-color:#38bdf8;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:35px 20px;
+    border-top:1px solid #142337;
+    color:#64748b;
+    font-size:13px;
+}
+
+footer span{
+    color:#38bdf8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:850px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero p{
+        margin:auto;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .roles{
+        grid-template-columns:1fr;
+    }
+
+    .projects{
+        grid-template-columns:1fr;
+    }
+
+    .profile-card{
+        max-width:400px;
+        margin:auto;
+    }
+}
+
+@media(max-width:500px){
+
+    section{
+        padding:75px 18px;
+    }
+
+    .hero{
+        padding-left:18px;
+        padding-right:18px;
+    }
+
+    .hero h1{
+        font-size:48px;
+        letter-spacing:-2px;
+    }
+
+    .section-title{
+        font-size:31px;
+    }
+
+    .vision h2{
+        font-size:30px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+<div class="nav-container">
+
+<div class="logo">
+Numan<span>.</span>
+</div>
+
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#journey">Journey</a></li>
+<li><a href="#work">Work</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#vision">Vision</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-container">
+
+<div>
+
+<div class="badge">
+CSE ENGINEER • EDUCATOR • BUILDER
+</div>
+
+<h1>
+Hi, I'm <span>Numan Ahmed Rony.</span>
+</h1>
+
+<h2>
+Engineer by education. Entrepreneur by passion. Public servant by ambition.
+</h2>
+
+<p>
+I am a Computer Science & Engineering graduate passionate about technology,
+education, entrepreneurship and meaningful public service. I build digital
+solutions, work in education through IELTS PathLab, and prepare myself for
+a future in the Bangladesh Civil Service.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#about" class="btn btn-primary">
+Explore My Journey
+</a>
+
+<a href="#contact" class="btn btn-secondary">
+Connect With Me
+</a>
+
+</div>
+
+</div>
+
+
+<div class="profile-card">
+
+    <div class="profile-circle">
+        <img src="D:\porfolio\image.jpg" alt="Numan Ahmed Rony">
+    </div>
+
+    <h3>Numan Ahmed Rony</h3>
+
+    <p>CSE Engineer</p>
+
+    <div class="status">
+        ● Building. Learning. Preparing for the future.
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+<div class="container">
+
+<div class="section-label">
+ABOUT ME
+</div>
+
+<h2 class="section-title">
+More Than a Degree
+</h2>
+
+<p class="section-description">
+My journey is not limited to a single career path. Technology gave me
+the foundation, entrepreneurship gave me experience, and my ambition
+continues to push me toward public service.
+</p>
+
+
+<div class="about-grid">
+
+<div class="about-box">
+
+<p>
+I am a <span class="highlight">Computer Science & Engineering graduate</span>
+from Leading University, with a strong interest in software development,
+machine learning, artificial intelligence and digital innovation.
+</p>
+
+<p>
+Alongside technology, I have developed a strong interest in
+<span class="highlight">education and entrepreneurship</span>.
+Through IELTS PathLab, I work to help students improve their English
+language skills and pursue better opportunities.
+</p>
+
+</div>
+
+
+<div class="about-box">
+
+<p>
+I believe a career should be more than earning a living. It should be
+about <span class="highlight">creating value, solving problems and serving people.</span>
+</p>
+
+<p>
+One of my biggest long-term ambitions is to pursue the
+<span class="highlight">Bangladesh Civil Service (BCS)</span> and use my
+knowledge, discipline and experience to contribute to the country.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= JOURNEY ================= -->
+
+<section id="journey">
+
+<div class="container">
+
+<div class="section-label">
+MY JOURNEY
+</div>
+
+<h2 class="section-title">
+From Student to Builder
+</h2>
+
+<p class="section-description">
+Every stage of my journey has added something to the person I am becoming.
+</p>
+
+
+<div class="timeline">
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-year">
+2018
+</div>
+
+<h3>SSC</h3>
+
+<p>
+Completed Secondary School Certificate with a strong academic foundation(Gpa 4.89)
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-year">
+2020
+</div>
+
+<h3>HSC</h3>
+
+<p>
+Completed Higher Secondary education and began preparing for a career
+in technology.(Gpa 4.67)
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-year">
+2021 — 2025
+</div>
+
+<h3>B.Sc. in Computer Science & Engineering (Cgpa 3.56)</h3>
+
+<p>
+Studied Computer Science & Engineering at Leading University, Sylhet,
+developing skills in software development, programming, databases,
+machine learning and modern technologies.
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-year">
+2025 — PRESENT
+</div>
+
+<h3>Technology + Education + Entrepreneurship</h3>
+
+<p>
+Started building my professional identity across technology, education
+and digital entrepreneurship while continuing to develop my technical
+skills.
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-year">
+THE FUTURE
+</div>
+
+<h3>BCS & Public Service</h3>
+
+<p>
+One of my biggest ambitions is to pursue the Bangladesh Civil Service
+and dedicate my knowledge and abilities toward serving the country.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= WORK ================= -->
+
+<section id="work">
+
+<div class="container">
+
+<div class="section-label">
+WHAT I DO
+</div>
+
+<h2 class="section-title">
+My Different Paths
+</h2>
+
+<p class="section-description">
+Technology, education and public service may look like different paths,
+but for me they share one purpose: creating meaningful impact.
+</p>
+
+
+<div class="roles">
+
+
+<div class="role-card">
+
+<div class="role-icon">💻</div>
+
+<h3>CSE Engineer</h3>
+
+<p>
+Building software and exploring modern technologies including web
+development, Android development, machine learning and AI.
+</p>
+
+</div>
+
+
+<div class="role-card">
+
+<div class="role-icon">🎓</div>
+
+<h3>Education Entrepreneur</h3>
+
+<p>
+Working through IELTS PathLab to help students develop English
+communication skills and move toward better academic opportunities.
+</p>
+
+</div>
+
+
+<div class="role-card">
+
+<div class="role-icon">🇧🇩</div>
+
+<h3>Aspiring Public Servant</h3>
+
+<p>
+Preparing myself for the BCS journey with the long-term ambition of
+serving Bangladesh through public administration.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section>
+
+<div class="container">
+
+<div class="section-label">
+TECHNICAL SKILLS
+</div>
+
+<h2 class="section-title">
+What I Build With
+</h2>
+
+<div class="skills">
+
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Java</div>
+<div class="skill">Android Development</div>
+<div class="skill">Firebase</div>
+<div class="skill">Python</div>
+<div class="skill">Machine Learning</div>
+<div class="skill">Deep Learning</div>
+<div class="skill">TensorFlow</div>
+<div class="skill">Keras</div>
+<div class="skill">Computer Vision</div>
+<div class="skill">Git & GitHub</div>
+<div class="skill">UI/UX</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="projects">
+
+<div class="container">
+
+<div class="section-label">
+SELECTED PROJECTS
+</div>
+
+<h2 class="section-title">
+Things I've Built
+</h2>
+
+<p class="section-description">
+Some of the projects that represent my technical journey.
+</p>
+
+
+<div class="projects">
+
+
+<div class="project">
+
+<div class="project-tag">
+Android • Firebase
+</div>
+
+<h3>UniTrade</h3>
+
+<p>
+An Android-based platform developed using Java and Firebase,
+focused on creating a digital marketplace experience.
+</p>
+
+</div>
+
+
+<div class="project">
+
+<div class="project-tag">
+Web • JavaScript
+</div>
+
+<h3>CipherPuzzle</h3>
+
+<p>
+An interactive browser-based puzzle game built with HTML, CSS
+and JavaScript.
+</p>
+
+</div>
+
+
+<div class="project">
+
+<div class="project-tag">
+AI • Deep Learning
+</div>
+
+<h3>Brain Tumor Detection</h3>
+
+<p>
+A deep learning research project exploring automated brain tumor
+classification using MRI images and explainable AI techniques.
+</p>
+
+</div>
+
+
+<div class="project">
+
+<div class="project-tag">
+Education • Entrepreneurship
+</div>
+
+<h3>IELTS PathLab</h3>
+
+<p>
+An education initiative focused on IELTS preparation, English
+language development and helping students pursue international
+opportunities.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= VISION ================= -->
+
+<section id="vision">
+
+<div class="container">
+
+<div class="vision">
+
+<div class="section-label">
+MY VISION
+</div>
+
+<h2>
+Technology. Education. Service.
+</h2>
+
+<p>
+I don't want my journey to be defined by a single title.
+I want to become someone who can build technology, create opportunities
+through education, develop businesses and eventually contribute to
+Bangladesh through public service.
+
+My journey is still being written.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+<div class="container contact">
+
+<div class="section-label">
+CONNECT
+</div>
+
+<h2 class="section-title">
+Let's Connect
+</h2>
+
+<p class="section-description" style="margin-left:auto;margin-right:auto;">
+Whether you want to talk about technology, education, entrepreneurship
+or future opportunities, feel free to connect with me.
+</p>
+
+
+<div class="contact-links">
+
+<a href="https://github.com/numanronyy"
+target="_blank"
+class="contact-link">
+GitHub
+</a>
+
+<a href="numanronyy"
+class="contact-link">
+LinkedIn
+</a>
+
+<a href="https://www.facebook.com/share/1CdNLxSdTn/?mibextid=wwXIfr"
+class="contact-link">
+Facebook
+</a>
+
+<a href="https://www.facebook.com/share/1DbRxeQHqb/?mibextid=wwXIfr"
+class="contact-link">
+IELTS PathLab
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>
+© 2026 <span>Numan Rony</span>. Built with purpose.
+</p>
+
+<p>
+CSE Engineer • Education Entrepreneur • Aspiring BCS Candidate
+</p>
+
+</footer>
+
+
+</body>
+</html>
